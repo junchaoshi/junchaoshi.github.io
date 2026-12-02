@@ -38,6 +38,14 @@
     title: 工具
     url: /zh/repositories/
 
+- key: photos
+  en:
+    title: Photos
+    url: /photos/
+  zh-CN:
+    title: 相册
+    url: /zh/photos/
+
 - key: contact
   en:
     title: Contact

@@ -17,7 +17,7 @@
     {% endif %}
     {% for item in news limit: news_limit %}
       <tr>
-        <th scope="row">{% if page_lang == 'zh-CN' %}{{ item.date | date: "%Y年%-m月%-d日" }}{% else %}{{ item.date | date: "%b %-d, %Y" }}{% endif %}</th>
+        <th scope="row"{% if page_lang == 'zh-CN' %} class="text-nowrap pr-3"{% endif %}>{% if page_lang == 'zh-CN' %}{{ item.date | date: "%Y年%-m月%-d日" }}{% else %}{{ item.date | date: "%b %-d, %Y" }}{% endif %}</th>
         <td>
           {% if item.inline -%}
             {% if page_lang == 'zh-CN' and item.content_zh %}

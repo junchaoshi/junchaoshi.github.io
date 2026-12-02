@@ -20,12 +20,11 @@
       try { localStorage.setItem("site-language", current); } catch (error) {}
     }
 
-    document.addEventListener("DOMContentLoaded", function () {
-      var link = document.querySelector("[data-language-switch]");
-      if (!link) return;
-      link.addEventListener("click", function () {
+    // The language link can be clicked before DOMContentLoaded.
+    document.addEventListener("click", function (event) {
+      if (event.target instanceof Element && event.target.closest("a[data-language-switch]")) {
         try { localStorage.setItem("site-language", alternateLang); } catch (error) {}
-      });
+      }
     });
   })();
 </script>

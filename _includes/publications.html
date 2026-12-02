@@ -4,12 +4,12 @@
   {% assign cncb_title = '国家生物信息中心' %}
   {% assign ucr_title = '加州大学河滨分校' %}
   {% assign unr_title = '内华达大学里诺分校' %}
-  {% assign ucas_title = '中国科学院动物研究所' %}
+  {% assign ioz_title = '中国科学院动物研究所' %}
 {% else %}
   {% assign cncb_title = 'Works at CNCB' %}
   {% assign ucr_title = 'Works at UCR' %}
   {% assign unr_title = 'Works at UNR' %}
-  {% assign ucas_title = 'Works at UCAS' %}
+  {% assign ioz_title = 'Works at IOZ, CAS' %}
 {% endif %}
 
 <div class="publications">
@@ -17,7 +17,7 @@
     <a href="#works_at_CNCB">🧑‍🏫{{ cncb_title }}</a>
     <a href="#works_at_UCR">👨‍🎓{{ ucr_title }}</a>
     <a href="#works_at_UNR">🧑{{ unr_title }}</a>
-    <a href="#works_at_IOZ">👶{{ ucas_title }}</a>
+    <a href="#works_at_IOZ">👶{{ ioz_title }}</a>
   </h6>
 
   <div class="publication-filter">
@@ -56,7 +56,7 @@
 
   <section class="publication-section">
     <a name="works_at_IOZ"></a>
-    <h1>{{ ucas_title }}</h1>
+    <h1>{{ ioz_title }}</h1>
     {% assign years_ioz = "works_at_IOZ" | bibliography_years %}
     {%- for y in years_ioz %}
       <h2 class="year">{{ y }}</h2>

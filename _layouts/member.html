@@ -13,27 +13,29 @@ layout: default
 
   <article>
     {% if page.profile %}
+    {% assign member_group = page.group | downcase %}
     <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
       {% if page.profile.image %}
         {% if page.profile.href %}<a href="{{ page.profile.href | relative_url }}">{% endif %}
           <img class="img-fluid{% assign ext = page.profile.image | slice: -4, 4 %}{% if ext != '.svg' %} z-depth-1 rounded{% endif %}" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ page.profile.name }}">
         {% if page.profile.href %}</a>{% endif %}
       {% endif %}
-      {% if page.profile.address %}
+      {% assign profile_location = page.profile.current_affiliation | default: page.profile.address %}
+      {% if profile_location or page.profile.name %}
         <div class="address">
           <p>
             {% if page.profile.href %}<a href="{{ page.profile.href | relative_url }}">{% endif %}
               <span class="name" style="font-family:Helvetica;">{{ page.profile.name }}</span>
             {% if page.profile.href %}</a>{% endif %}
             {% if page.profile.position %}<br /><p style="font-family:Helvetica;">{{ page.profile.position }}</p>{% endif %}
-            {% if page.profile.email %}<a href="mailto:{{ page.profile.email }}"><i class="fas fa-envelope"></i> </a>{% endif %}
+            {% if page.profile.email and member_group != 'alumni' and member_group != '往届成员' %}<a href="mailto:{{ page.profile.email }}"><i class="fas fa-envelope"></i> </a>{% endif %}
             {% if page.profile.phone %}<a href="tel:{{ page.profile.phone }}"><i class="fas fa-phone"></i></a>{% endif %}
             {% if page.profile.orcid %}<a href="https://orcid.org/{{ page.profile.orcid }}" target="_blank"><i class="fab fa-orcid"></i> </a>{% endif %}
             {% if page.profile.twitter %}<a href="https://twitter.com/{{ page.profile.twitter }}" target="_blank"><i class="fab fa-twitter"></i> </a>{% endif %}
-            {% if page.profile.github %}<a href="https://github.com/{{ page.profile.github }}" target="_blank"><i class="fab fa-github"></i> </a>{% endif %}
+            {% if page.profile.github and member_group != 'alumni' and member_group != '往届成员' %}<a href="https://github.com/{{ page.profile.github }}" target="_blank"><i class="fab fa-github"></i> </a>{% endif %}
             {% if page.profile.website %}<a href="{{ page.profile.website }}" target="_blank"><i class="fas fa-globe"></i> </a>{% endif %}
           </p>
-          <p class="post" style="font-family:Helvetica;font-size:80%">{{ page.profile.address }}</p>
+          {% if profile_location %}<p class="post" style="font-family:Helvetica;font-size:80%">{{ profile_location }}</p>{% endif %}
         </div>
       {% endif %}
     </div>

@@ -14,6 +14,9 @@ en:
   filter_placeholder: Type to filter
   filter_aria: Filter publications
   no_publications: No publications found.
+  no_photo_albums: No photo albums yet.
+  open_album: Open album
+  close_photo: Close photo
   cv_sections: CV sections
   navigation: Navigation
 
@@ -33,5 +36,8 @@ zh-CN:
   filter_placeholder: 输入关键词筛选
   filter_aria: 筛选论文
   no_publications: 未找到匹配的论文。
+  no_photo_albums: 暂无相册。
+  open_album: 打开相册
+  close_photo: 关闭照片
   cv_sections: 简历目录
   navigation: 导航

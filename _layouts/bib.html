@@ -41,6 +41,7 @@
           <!-- Author -->
           <div class="author">
             {%- for author in entry.author_array -%}
+              {%- assign current_forloop_index = forloop.index -%}
               {%- assign author_is_self = false -%}
               {%- assign author_name = author.last | append: ", " | append: author.first | downcase | strip -%}
               {%- if member_publication_authors -%}
@@ -56,6 +57,9 @@
               {%- if site.data.coauthors[author.last] -%}
                 {%- for coauthor in site.data.coauthors[author.last] -%}
                   {%- if coauthor.firstname contains author.first -%}
+                    {%- if coauthor.positions and coauthor.positions[entry.key] != current_forloop_index -%}
+                      {%- continue -%}
+                    {%- endif -%}
                     {%- assign coauthor_url = coauthor.url -%}
                     {%- break -%}
                   {%- endif -%}
@@ -70,7 +74,6 @@
                 {%- endif -%}
               {%- else -%}
               
-              {%- assign current_forloop_index = forloop.index -%}
               {%- assign coauthor_symbol = "" -%}
 
               {%- if entry.cofirst -%}
@@ -98,7 +101,7 @@
                     <b>{{author.first}} {{author.last}}</b>{{coauthor_symbol}},&nbsp;
                   {%- else -%}
                     {%- if coauthor_url -%}
-                      <a href="{{coauthor_url}}">{{author.first}} {{author.last}}</a>{{coauthor_symbol}},&nbsp;
+                      <a href="{{coauthor_url | relative_url | escape}}">{{author.first}} {{author.last}}</a>{{coauthor_symbol}},&nbsp;
                     {%- else -%}
                       {{author.first}} {{author.last}}{{coauthor_symbol}},&nbsp;
                     {%- endif -%}
@@ -108,7 +111,7 @@
                     and <b>{{author.first}} {{author.last}}</b>{{coauthor_symbol}}
                   {% else -%}
                     {%- if coauthor_url -%}
-                      and <a href="{{coauthor_url}}">{{author.first}} {{author.last}}</a>{{coauthor_symbol}}
+                      and <a href="{{coauthor_url | relative_url | escape}}">{{author.first}} {{author.last}}</a>{{coauthor_symbol}}
                     {% else -%}
                       and {{author.first}} {{author.last}}{{coauthor_symbol}}
                     {%- endif -%}
