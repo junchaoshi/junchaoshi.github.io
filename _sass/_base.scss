@@ -226,6 +226,10 @@ blockquote {
   display: block;
   aspect-ratio: 1;
   object-fit: contain;
+
+  &[src$="/lxz-profile.jpg"] {
+    object-fit: cover;
+  }
 }
 
 .profile {

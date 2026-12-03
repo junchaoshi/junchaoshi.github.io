@@ -22,7 +22,7 @@ assert !home.include?('>软件</a>'), 'Chinese navigation must not use 软件'
 assert home.index('>工具</a>') < home.index('>相册</a>') && home.index('>相册</a>') < home.index('>联系我们</a>'), '相册 must appear between 工具 and 联系我们'
 
 members = Dir.glob(File.join(site, 'zh/members/*/index.html'))
-assert members.length == 12, "expected 12 Chinese member pages, found #{members.length}"
+assert members.length == 13, "expected 13 Chinese member pages, found #{members.length}"
 
 xiang = File.read(File.join(site, 'members/XiangLi/index.html'), encoding: 'UTF-8')
 assert xiang.include?('Xiang Li'), 'English profile must display Xiang Li'
