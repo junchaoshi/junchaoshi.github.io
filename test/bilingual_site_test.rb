@@ -27,6 +27,14 @@ assert members.length == 12, "expected 12 Chinese member pages, found #{members.
 xiang = File.read(File.join(site, 'members/XiangLi/index.html'), encoding: 'UTF-8')
 assert xiang.include?('Xiang Li'), 'English profile must display Xiang Li'
 
+current_year = Time.now.year
+recent_years = (current_year - 4)..current_year
+Dir.glob(File.join(site, '{members,zh/members}/*/index.html')).each do |profile|
+  html = File.read(profile, encoding: 'UTF-8')
+  years = html.scan(/<div class="periodical">(.*?)<\/div>/m).flatten.map { |citation| citation[/\d{4}\s*\z/].to_i }
+  assert years.all? { |year| recent_years.cover?(year) }, "#{profile} lists a publication outside #{recent_years}"
+end
+
 albums = YAML.safe_load_file(File.join(__dir__, '../_data/photo_albums.yml'))
 %w[photos zh/photos].each do |gallery|
   index = File.read(File.join(site, gallery, 'index.html'), encoding: 'UTF-8')

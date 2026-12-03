@@ -12,11 +12,15 @@ module Jekyll
 
         wanted_authors = author.split(/\s*;\s*/).map { |name| normalize_author_name(name) }
         @member_publication_authors = wanted_authors
-        items = entries.select { |entry| entry_has_author?(entry, wanted_authors) }
+        current_year = site.time.year
+        recent_years = (current_year - 4)..current_year
+        items = entries.select do |entry|
+          recent_years.cover?(entry[:year].to_s.to_i) && entry_has_author?(entry, wanted_authors)
+        end
         items = items[offset..max] if limit_entries?
         return '' if items.empty?
 
-        heading = context.registers[:page]['lang'] == 'zh-CN' ? '论文' : 'Publications'
+        heading = context.registers[:page]['lang'] == 'zh-CN' ? '近五年论文' : 'Publications (Last Five Years)'
         "<h2 id=\"publications\">#{heading}</h2>\n" \
           "<div class=\"publications\">\n#{render_items(items)}\n</div>"
       end
