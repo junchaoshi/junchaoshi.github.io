@@ -6,7 +6,7 @@ lang: en
 translation_key: about
 alternate_url: /zh/
 alternate_lang: zh-CN
-subtitle: <b>China National Center for Bioinformation / Beijing Institute of Genomics, Chinese Academy of Sciences</b>
+subtitle: China National Center for Bioinformation / Beijing Institute of Genomics, Chinese Academy of Sciences
 
 carousels:
   - images: 

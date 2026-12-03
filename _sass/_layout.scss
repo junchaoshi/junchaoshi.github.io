@@ -3,18 +3,50 @@
  ******************************************************************************/
 
 body {
+  // Keep the viewport width consistent on short and tall pages.
+  overflow-y: scroll;
   padding-bottom: 70px;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 400;
 
   h1, h2, h3, h4, h5, h6 {
+    font-weight: 500;
     scroll-margin-top: 66px;
   }
 }
 
+// Match the final text size before the deferred theme stylesheet loads.
+table th, table td {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+// Reserve the final row spacing even before MDB loads.
+.news .table-sm {
+  th, td {
+    padding-block: 0.6rem;
+  }
+}
+
+.card .card-body {
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 400;
+  }
+
+  .card-text {
+    font-size: 0.9rem;
+  }
+}
+
 body.fixed-top-nav {
-  // Add some padding for the nav-bar.
-  padding-top: 56px;
+  --navbar-height: calc(3.5rem + 1px);
+  padding-top: var(--navbar-height);
+
+  .navbar.fixed-top {
+    min-height: var(--navbar-height);
+  }
 }
 
 body.sticky-bottom-footer {

@@ -12,7 +12,7 @@
     <div class="row no-gutters">
       {% unless member_group == "alumni" or member_group == "往届成员" %}
       <div class="col-sm-4 col-md-3">
-        <img src="{{ '/assets/img/' | append: member.profile.image | relative_url }}" class="card-img img-fluid" alt="{{ member.profile.name }}" />
+        <img src="{{ '/assets/img/' | append: member.profile.image | relative_url }}" class="member-portrait card-img img-fluid" alt="{{ member.profile.name }}" />
       </div>
       {% endunless %}
       <div class="team {% if member_group == 'alumni' or member_group == '往届成员' %}col-12{% else %}col-sm-8 col-md-9{% endif %}">
@@ -20,7 +20,9 @@
           {% if member.inline == false %}<a href="{{ member.url | relative_url }}">{% endif %}
           <h5 class="card-title">{{ member.profile.name }}</h5>
           {% if member.profile.position %}<h6 class="card-subtitle mb-2 text-muted">{{ member.profile.position }}</h6>{% endif %}
+          {% unless member_group == 'alumni' or member_group == '往届成员' %}
           <p class="card-text">{{ member.teaser }}</p>
+          {% endunless %}
           {% if member.inline == false %}</a>{% endif %}
           {% if member.profile.email and member_group != 'alumni' and member_group != '往届成员' %}<a href="mailto:{{ member.profile.email }}" class="card-link"><i class="fas fa-envelope"></i></a>{% endif %}
           {% if member.profile.phone %}<a href="tel:{{ member.profile.phone }}" class="card-link"><i class="fas fa-phone"></i></a>{% endif %}
