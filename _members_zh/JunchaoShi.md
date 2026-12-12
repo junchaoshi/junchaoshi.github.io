@@ -25,9 +25,7 @@ profile:
     website: http://shi-lab.net/
     github: junchaoshi
     twitter: Junchao_Shi
-    address: >
-        中国科学院北京基因组研究所（国家生物信息中心）<br />
-        北京 100101，中国
+    address: 中国科学院北京基因组研究所（国家生物信息中心）
 ---
 主要研究小RNA及其修饰在正常生理与疾病状态中的作用，以及其在精准医学诊断和预后中的潜在价值。我的核心研究方向是系统发现`非经典小 RNA`，包括tRNA来源小RNA（tsRNA）和rRNA来源小RNA（rsRNA）。
 

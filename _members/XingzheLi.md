@@ -26,7 +26,7 @@ profile:
     address: >
         China National Center for Bioinformation<br />
         Chinese Academy of Sciences<br />
-        Beijing 100101, China
+        Beijing, China
 ---
 
 I graduated from Hunan Agricultural University in 2026 with a B.S. in bioinformatics and joined Dr. Shi's lab to pursue a master's degree in the same field. 

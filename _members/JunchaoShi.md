@@ -29,7 +29,7 @@ profile:
     address: >
         China National Center for Bioinformation<br />
         Chinese Academy of Sciences<br />
-        Beijing 100101, China
+        Beijing, China
 ---
 I am a Principal Investigator at the China National Center for Bioinformation, Beijing Institute of Genomics, Chinese Academy of Sciences, where I delve into the intricacies of small RNAs and their modifications. My research explores their impact on normal and disease conditions, as well as their potential diagnostic and prognostic value for precision medicine. My primary research focus revolves around the systematic discovery of `non-canonical small RNAs`, including tRNA-derived small RNAs (tsRNAs) and rRNA-derived small RNAs (rsRNAs).
 With a background in bioinformatics and developmental biology, I am driven to expand our understanding of life processes from an evolutionary perspective. Additionally, I actively engage in improving RNA sequencing technology and designing software for the analysis of small RNA expression, structure, and function.

@@ -27,9 +27,9 @@ profile:
     github: 
     twitter: 
     address: >
-        Beijing Institute of Genomics<br />
+        China National Center for Bioinformation<br />
         Chinese Academy of Sciences<br />
-        Beijing 100101, China
+        Beijing, China
 ---
 
 My academic journey began at Beijing Forestry University, where I earned my Bachelor of Science degree in 2016. I then pursued my Ph.D. in Pathology and Pathophysiology at the Institute of Zoology, Chinese Academy of Sciences, completing it in June 2022. Excited to join the Shi-Lab, I am eager to contribute to the development of novel sequencing methodologies and further explore how small RNAs and RNA modifications regulating epigenetic signaling in both health and disease states.

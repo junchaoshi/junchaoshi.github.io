@@ -29,7 +29,7 @@ profile:
     address: >
         China National Center for Bioinformation<br />
         Chinese Academy of Sciences<br />
-        Beijing 100101, China
+        Beijing, China
 ---
 
 I earned a B.Sc. (minor in Law) from Qingdao University in 2025. I am now pursuing my master’s degree under the supervision of Dr. Shi. My undergraduate training gave me a solid foundation in molecular biology and biochemistry, along with hands-on experience in laboratory techniques. Driven by a long-standing interest in the causes and treatment of disease, I’m focusing on how genomics can illuminate disease mechanisms and inform intervention. I look forward to translating what I’ve learned into impactful research.
